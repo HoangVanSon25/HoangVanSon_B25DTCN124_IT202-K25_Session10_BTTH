@@ -44,9 +44,7 @@ SELECT
     p.Patient_ID,
     p.Full_Name,
     p.Admission_Time,
-    -- Nếu chưa có nhịp tim, hiển thị 'Pending'
     COALESCE(CAST(v.Heart_Rate AS CHAR), 'Pending') AS Current_Heart_Rate,
-    -- Phân loại mức độ khẩn cấp
     CASE 
         WHEN v.Heart_Rate > 120 OR v.Heart_Rate < 50 THEN 'CRITICAL'
         WHEN v.Heart_Rate IS NULL THEN 'PENDING' 
